@@ -12,7 +12,7 @@
 
 ## 1. Project Overview
 **Role:** Backend Developer  
-**Timeline:** February 2026 – May 2026  
+**Timeline:** February 2026 - May 2026  
 
 LightCandle is a live B2C e-commerce platform. I designed, engineered, and containerized the backend system from the ground up-translating business requirements into a relational database schema, implementing custom payment and logistics integrations, automating background processing, and preparing the production Docker setup.
 
