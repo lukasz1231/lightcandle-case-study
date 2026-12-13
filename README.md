@@ -1,4 +1,4 @@
-# LightCandle — E-Commerce Backend Architecture & Case Study
+# LightCandle - E-Commerce Backend Architecture & Case Study
 
 [![Live Website](https://img.shields.io/badge/Live_Production-lightcandle.pl-success?style=for-the-badge)](https://lightcandle.pl/)
 ![.NET 10](https://img.shields.io/badge/.NET-10.0_Web_API-512BD4?style=for-the-badge&logo=dotnet)
@@ -14,7 +14,7 @@
 **Role:** Backend Developer  
 **Timeline:** February 2026 – May 2026  
 
-LightCandle is a live B2C e-commerce platform. I designed, engineered, and containerized the backend system from the ground up—translating business requirements into a relational database schema, implementing custom payment and logistics integrations, automating background processing, and preparing the production Docker setup.
+LightCandle is a live B2C e-commerce platform. I designed, engineered, and containerized the backend system from the ground up-translating business requirements into a relational database schema, implementing custom payment and logistics integrations, automating background processing, and preparing the production Docker setup.
 
 ---
 
@@ -55,11 +55,11 @@ flowchart TB
 ```
 
 ### Internal Backend Structure (Layered Modular Monolith)
-* **`Controllers/`** — REST API endpoints separated into storefront (`api/products`, `api/cart`, `api/orders`, `api/payments`) and role-protected admin modules (`api/admin/*`, `/hangfire`).
-* **`Services/`** — Domain business logic (`OrderService`, `PayUService`, `ApaczkaIntegrationService`, `InvoiceService`, `DomainPromotionEngine`).
-* **`Repositories/`** — Data access abstraction implementing the **Repository** and **Unit of Work** patterns.
-* **`Workers/`** — Hangfire background jobs for payment timeouts, courier status synchronization, and EU Omnibus price compliance.
-* **`Middlewares/`** — Centralized `ExceptionHandlingMiddleware` mapping domain exceptions (`NotFoundException`, `ConflictException`, `DbUpdateConcurrencyException`) to standardized HTTP JSON responses.
+* **`Controllers/`** - REST API endpoints separated into storefront (`api/products`, `api/cart`, `api/orders`, `api/payments`) and role-protected admin modules (`api/admin/*`, `/hangfire`).
+* **`Services/`** - Domain business logic (`OrderService`, `PayUService`, `ApaczkaIntegrationService`, `InvoiceService`, `DomainPromotionEngine`).
+* **`Repositories/`** - Data access abstraction implementing the **Repository** and **Unit of Work** patterns.
+* **`Workers/`** - Hangfire background jobs for payment timeouts, courier status synchronization, and EU Omnibus price compliance.
+* **`Middlewares/`** - Centralized `ExceptionHandlingMiddleware` mapping domain exceptions (`NotFoundException`, `ConflictException`, `DbUpdateConcurrencyException`) to standardized HTTP JSON responses.
 
 ---
 
@@ -131,4 +131,4 @@ Building a production e-commerce system from scratch highlighted several archite
 * **Replacing Exception-Driven Control Flow with the Result Pattern:** Currently, predictable business rule violations (e.g., invalid promo codes, insufficient stock, or missing entities) throw custom exceptions (`BadRequestException`, `NotFoundException`) caught globally by `ExceptionHandlingMiddleware`. While fast to implement for an MVP, using exceptions for expected domain outcomes introduces stack-trace performance overhead and hides failure paths from method signatures. In future iterations, I would adopt the **Result Pattern** (e.g., `ErrorOr` or a custom `Result<T>` wrapper) for explicit error handling in the service layer, reserving exceptions strictly for unexpected system failures (HTTP 500).
 * **Database Migrations Management:** Rapid development resulted in over 100 incremental EF Core migrations, executed automatically on app startup via `MigrateAsync()`. While convenient for single-container deployment, moving migrations to a dedicated CI/CD step and squashing historical migrations would make future multi-instance deployments safer.
 * **Eliminating Redundant Repository & Unit of Work Wrappers:** Wrapping Entity Framework Core inside custom `Repository` and `UnitOfWork` abstractions introduced unnecessary boilerplate. Since `DbSet<T>` already implements the Repository pattern and `DbContext` natively acts as a Unit of Work (via Change Tracker and `SaveChangesAsync()`), injecting `AppDbContext` directly into domain services would simplify data access and make LINQ projections cleaner.
-* **Transitioning from Technical Layers to Feature-Based Organization:** Organizing files strictly by technical role (`Controllers/`, `Services/`, `DTOs/`, `Validators/`) became harder to navigate as the codebase grew. Grouping files by business domain or feature first (e.g., `Features/Orders/`, `Features/Payments/`, `Features/Promotions/`)—and applying layering internally within each module—would keep related code co-located and make the project much easier to maintain.
+* **Transitioning from Technical Layers to Feature-Based Organization:** Organizing files strictly by technical role (`Controllers/`, `Services/`, `DTOs/`, `Validators/`) became harder to navigate as the codebase grew. Grouping files by business domain or feature first (e.g., `Features/Orders/`, `Features/Payments/`, `Features/Promotions/`)-and applying layering internally within each module—would keep related code co-located and make the project much easier to maintain.
